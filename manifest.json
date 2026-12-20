@@ -1,16 +1,19 @@
 {
+  "id": "/",
   "name": "جایزه بزرگ",
   "short_name": "جایزه بزرگ",
-  "start_url": "https://djmawrznnbruanjytcru.supabase.co/functions/v1/jaize-bozorg",
-  "scope": "/functions/v1/jaize-bozorg",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#080d25",
   "theme_color": "#090d25",
   "lang": "fa",
   "dir": "rtl",
+  "description": "نسخه آزمایشی رایگان بازی جایزه بزرگ",
   "icons": [
     {
-      "src": "https://djmawrznnbruanjytcru.supabase.co/functions/v1/jaize-bozorg?asset=icon",
+      "src": "/icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
