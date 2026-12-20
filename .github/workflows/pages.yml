@@ -19,8 +19,10 @@ jobs:
     steps:
       - name: دریافت فایل‌ها
         uses: actions/checkout@v4
-      - name: آماده‌سازی صفحه
+      - name: فعال‌سازی صفحه گیت‌هاب
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
       - name: بسته‌بندی وب‌سایت
         uses: actions/upload-pages-artifact@v3
         with:
