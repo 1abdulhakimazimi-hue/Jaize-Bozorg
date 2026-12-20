@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090d25"><meta name="description" content="بازی رایگان جایزه بزرگ با ۱۰۰۰ شماره"><link rel="manifest" href="https://djmawrznnbruanjytcru.supabase.co/functions/v1/jaize-bozorg?asset=manifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="جایزه بزرگ"><title>جایزه بزرگ | قرعه‌کشی آزمایشی</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--bg:#080d25;--panel:#111a3b;--panel2:#17234b;--gold:#ffd36a;--muted:#aeb8d8;--green:#26d6a0;--line:#2b3767}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#28366f 0,#10183c 35%,#080d25 72%);color:#fff;font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+.wrap{width:min(1080px,94%);margin:auto;padding:22px 0 45px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{display:flex;align-items:center;gap:10px}.logo{width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,#ffe08a,#bd7b19);display:grid;place-items:center;color:#321d00;font-size:27px;box-shadow:0 8px 25px #e7aa3844}.brand h1{margin:0;font-size:clamp(20px,4vw,30px);color:var(--gold)}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:5px}.pill{border:1px solid #5a4b28;background:#3b2c17;color:#ffdf93;padding:9px 12px;border-radius:30px;font-size:11px}
+.hero{text-align:center;padding:34px 12px 24px}.hero h2{font-size:clamp(25px,5vw,43px);margin:0 0 12px;background:linear-gradient(90deg,#fff1b7,#ffc34d,#fff);color:transparent;background-clip:text}.hero p{color:var(--muted);font-size:14px;line-height:1.9;margin:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.stat,.panel{background:linear-gradient(145deg,#17234a,#101936);border:1px solid var(--line);border-radius:20px;box-shadow:0 14px 40px #0003}.stat{padding:16px;text-align:center}.stat b{display:block;font-size:24px;color:var(--gold);margin-bottom:6px}.stat span{font-size:11px;color:var(--muted)}
+.main{display:grid;grid-template-columns:1fr 1.12fr;gap:16px;align-items:start}.panel{padding:20px}.panel h3{margin:0 0 17px;font-size:17px;color:#ffe09a}.field{display:block;width:100%;border:1px solid #3b4b7e;background:#0a1230;color:#fff;padding:14px;border-radius:12px;font-size:15px;outline:none}.field:focus{border-color:var(--gold)}.btn{border:0;border-radius:12px;padding:14px 17px;font-weight:bold;font-size:14px;cursor:pointer}.primary{background:linear-gradient(110deg,#ffd56c,#ffae2f);color:#392400;box-shadow:0 8px 24px #d88b2c33}.secondary{background:#22315f;color:#fff;border:1px solid #43578f}.btn:disabled{opacity:.55;cursor:not-allowed}.full{width:100%;margin-top:11px}.note{font-size:11px;line-height:1.8;color:var(--muted);margin-top:13px}.status{min-height:22px;font-size:12px;margin-top:10px;color:var(--green)}
+.wheelbox{text-align:center}.wheelwrap{width:min(330px,76vw);aspect-ratio:1;margin:5px auto 18px;position:relative;display:grid;place-items:center}.wheel{width:100%;height:100%;border-radius:50%;border:9px solid #f8d77f;box-shadow:0 0 0 5px #8b5b1e,0 12px 40px #0008;position:relative;overflow:hidden;background:conic-gradient(#f04c61 0 45deg,#ffb93e 45deg 90deg,#3d79df 90deg 135deg,#24b88e 135deg 180deg,#a05ce4 180deg 225deg,#f04c61 225deg 270deg,#ffb93e 270deg 315deg,#3d79df 315deg)}.wheel:before{content:"";position:absolute;inset:0;background:repeating-conic-gradient(#ffffff20 0deg 1deg,transparent 1deg 45deg)}.hub{position:absolute;width:74px;height:74px;border-radius:50%;background:linear-gradient(145deg,#fff1ae,#c98520);border:5px solid #fff1b6;color:#573400;display:grid;place-items:center;font-size:29px;box-shadow:0 4px 14px #0008}.pointer{position:absolute;top:-11px;left:calc(50% - 14px);width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-top:32px solid #fff4bf;z-index:3;filter:drop-shadow(0 3px 3px #0008)}.result{background:#0a1230;border:1px dashed #6a5680;border-radius:14px;padding:14px;margin-top:12px;color:#fff}.result strong{color:var(--gold);font-size:22px}.result small{display:block;color:var(--muted);margin-top:5px}
+.listhead{display:flex;justify-content:space-between;gap:8px;align-items:center;margin:20px 0 10px}.listhead h3{margin:0}.tickets{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;max-height:250px;overflow:auto;padding:2px}.ticket{border:1px solid #34436f;background:#0d1635;color:#b9c5e6;border-radius:7px;padding:7px 1px;font-size:10px;text-align:center}.ticket.taken{background:#174e4a;color:#8df3d2;border-color:#247e70}.legend{font-size:10px;color:var(--muted);display:flex;gap:12px;margin-top:9px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-left:4px;background:#174e4a}
+.winners{margin-top:16px}.winnerrow{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #29365f;padding:10px 0;font-size:12px}.winnerrow:last-child{border:0}.footer{text-align:center;color:#7f8bb4;font-size:10px;margin-top:22px;line-height:1.8}
+@media(max-width:720px){.main{grid-template-columns:1fr}.stats{gap:7px}.stat{padding:12px 5px}.stat b{font-size:20px}.panel{padding:16px}.tickets{grid-template-columns:repeat(8,1fr)}.pill{font-size:10px}}
+</style></head><body><div class="wrap">
+<header class="top"><div class="brand"><div class="logo">♛</div><div><h1>جایزه بزرگ</h1><small>هیجانِ یک انتخاب شانسی</small></div></div><div style="display:flex;gap:8px;align-items:center"><button id="installBtn" class="btn secondary" style="padding:9px 11px;font-size:11px">نصب برنامه</button><div class="pill">نسخه آزمایشی رایگان</div></div></header>
+<section class="hero"><h2>شانس خود را امتحان کنید!</h2><p>ثبت‌نام رایگان، دریافت شماره اختصاصی و قرعه‌کشی نمایشی میان شماره‌ها<br>ظرفیت این دوره دقیقاً ۱۰۰۰ شماره است.</p></section>
+<section class="stats"><div class="stat"><b id="count">۰</b><span>شماره ثبت‌شده</span></div><div class="stat"><b>۱۰۰۰</b><span>ظرفیت کل</span></div><div class="stat"><b>۰۰۱–۱۰۰۰</b><span>شماره‌ها</span></div></section>
+<div class="main"><section class="panel"><h3>✦ ثبت‌نام و دریافت شماره</h3><input id="playerName" class="field" maxlength="40" placeholder="نام خود را وارد کنید"><button id="joinBtn" class="btn primary full">ثبت‌نام رایگان و دریافت شماره</button><div id="joinStatus" class="status"></div><p class="note">هر مرورگر فقط یک شماره می‌گیرد. برای حفظ حریم خصوصی، شماره تلفن یا اطلاعات بانکی وارد نکنید. این نسخه فقط برای آزمایش رایگان است.</p>
+<div class="listhead"><h3>شماره‌های شما</h3><span id="myTicket" class="pill">هنوز شماره ندارید</span></div><div class="legend"><span><i class="dot"></i>گرفته‌شده</span><span>شماره‌های آزاد به رنگ آبی</span></div>
+</section>
+<section class="panel wheelbox"><h3>✧ گردونه قرعه‌کشی آزمایشی</h3><div class="wheelwrap"><div class="pointer"></div><div id="wheel" class="wheel"></div><div class="hub">♛</div></div><button id="spinBtn" class="btn primary full" disabled>چرخاندن گردونه</button><div id="winner" class="result">پس از ثبت‌نام حداقل یک نفر، قرعه‌کشی آزمایشی فعال می‌شود.</div><p class="note">انتخاب برنده در این صفحه فقط نمایشی است و نتیجه رسمی یا قابل مطالبه نیست.</p></section></div>
+<section class="panel" style="margin-top:16px"><div class="listhead"><h3>جدول ۱۰۰۰ شماره</h3><span id="remaining" class="pill">۱۰۰۰ شماره آزاد</span></div><div id="tickets" class="tickets"></div></section>
+<section class="panel winners"><h3>آخرین ثبت‌نام‌ها</h3><div id="players"><div class="winnerrow"><span>هنوز کسی ثبت‌نام نکرده است</span><span>—</span></div></div></section>
+<footer class="footer">این سامانه فعلاً نسخه آزمایشی رایگان است. هیچ پولی دریافت نمی‌شود و جایزه نقدی واقعی پرداخت نمی‌گردد. هرگونه قرعه‌کشی پولی یا وعده جایزه واقعی نیازمند بررسی قوانین محل فعالیت و تامین قطعی جایزه است.</footer>
+</div>
+<script>
+const SUPABASE_URL="https://djmawrznnbruanjytcru.supabase.co";
+const SUPABASE_KEY="sb_publishable_5rJkgdy7wkznk2gRremHug_0di_PJyM";
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const browserId=localStorage.getItem("jaize-browser-id")||crypto.randomUUID();localStorage.setItem("jaize-browser-id",browserId);
+const $=id=>document.getElementById(id);
+let entries=[];
+const fa=n=>Number(n).toLocaleString("fa-IR");
+function render(){
+ const taken=new Map(entries.map(e=>[e.ticket_no,e]));
+ $("count").textContent=fa(entries.length);
+ $("remaining").textContent=fa(1000-entries.length)+" شماره آزاد";
+ $("tickets").innerHTML=Array.from({length:1000},(_,i)=>{let n=i+1;return '<div class="ticket '+(taken.has(n)?"taken":"")+'">'+String(n).padStart(3,"0")+'</div>'}).join("");
+ $("players").innerHTML=entries.slice().sort((a,b)=>new Date(b.created_at)-new Date(a.created_at)).slice(0,8).map(e=>'<div class="winnerrow"><span>'+escapeHtml(e.player_name)+'</span><b style="color:#ffdb82">شماره '+String(e.ticket_no).padStart(3,"0")+'</b></div>').join("")||'<div class="winnerrow">هنوز کسی ثبت‌نام نکرده است</div>';
+ $("spinBtn").disabled=entries.length===0;
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+async function load(){
+ const {data,error}=await sb.from("jaize_bozorg_entries").select("ticket_no,player_name,created_at").order("ticket_no");
+ if(error){$("joinStatus").textContent="خطا در دریافت اطلاعات؛ صفحه را تازه کنید.";return}
+ entries=data||[];render();
+}
+$("joinBtn").onclick=async()=>{
+ const name=$("playerName").value.trim();
+ if(name.length<2){$("joinStatus").textContent="لطفاً نامی با حداقل دو حرف بنویسید.";return}
+ $("joinBtn").disabled=true;$("joinStatus").textContent="در حال ثبت‌نام...";
+ const {data,error}=await sb.rpc("jaize_bozorg_join",{p_name:name,p_browser_id:browserId});
+ if(error){$("joinStatus").textContent=error.message.includes("تمام ۱۰۰۰")?"ظرفیت ۱۰۰۰ شماره تکمیل شده است.":"ثبت‌نام انجام نشد؛ دوباره تلاش کنید."; }
+ else{const row=Array.isArray(data)?data[0]:data;$("myTicket").textContent="شماره "+String(row.ticket_no).padStart(3,"0");$("joinStatus").textContent="ثبت‌نام موفق بود! شماره شما ثبت شد."; $("playerName").value="";await load();}
+ $("joinBtn").disabled=false;
+};
+let spinning=false;
+$("spinBtn").onclick=()=>{
+ if(spinning||!entries.length)return;spinning=true;$("spinBtn").disabled=true;
+ const winner=entries[crypto.getRandomValues(new Uint32Array(1))[0]%entries.length];
+ const extra=360*7+Math.floor(Math.random()*360);
+ $("wheel").style.transition="transform 5s cubic-bezier(.12,.7,.12,1)";
+ $("wheel").style.transform="rotate("+extra+"deg)";
+ $("winner").textContent="گردونه در حال چرخش است...";
+ setTimeout(()=>{$("winner").innerHTML='برنده آزمایشی: <strong>'+escapeHtml(winner.player_name)+'</strong><small>شماره '+String(winner.ticket_no).padStart(3,"0")+' — این نتیجه نمایشی و غیررسمی است.</small>';spinning=false;$("spinBtn").disabled=false;},5100);
+};
+load();
+setInterval(load,15000);
+sb.channel("jaize-live").on("postgres_changes",{event:"*",schema:"public",table:"jaize_bozorg_entries"},()=>load()).subscribe();
+let installPrompt=null;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;});$("installBtn").onclick=async()=>{if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;}else{$("joinStatus").textContent="برای نصب، منوی مرورگر را باز کنید و «افزودن به صفحه اصلی» را بزنید.";}};if("serviceWorker" in navigator){navigator.serviceWorker.register(location.pathname+"?asset=sw",{scope:location.pathname}).catch(()=>{});}
+</script></body></html>
