@@ -2,8 +2,8 @@
   "id": "/",
   "name": "جایزه بزرگ",
   "short_name": "جایزه بزرگ",
-  "start_url": "/",
-  "scope": "/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#080d25",
@@ -13,7 +13,7 @@
   "description": "نسخه آزمایشی رایگان بازی جایزه بزرگ",
   "icons": [
     {
-      "src": "/icon.svg",
+      "src": "./icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
