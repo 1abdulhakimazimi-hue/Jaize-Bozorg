@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#090d25"><meta name="description" content="بازی رایگان جایزه بزرگ با ۱۰۰۰ شماره"><link rel="manifest" href="/manifest.json"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="جایزه بزرگ"><title>جایزه بزرگ | قرعه‌کشی آزمایشی</title>
+<meta name="theme-color" content="#090d25"><meta name="description" content="بازی رایگان جایزه بزرگ با ۱۰۰۰ شماره"><link rel="manifest" href="./manifest.json"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="جایزه بزرگ"><title>جایزه بزرگ | قرعه‌کشی آزمایشی</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{--bg:#080d25;--panel:#111a3b;--panel2:#17234b;--gold:#ffd36a;--muted:#aeb8d8;--green:#26d6a0;--line:#2b3767}
@@ -71,5 +71,5 @@ $("spinBtn").onclick=()=>{
 load();
 setInterval(load,15000);
 sb.channel("jaize-live").on("postgres_changes",{event:"*",schema:"public",table:"jaize_bozorg_entries"},()=>load()).subscribe();
-let installPrompt=null;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;});$("installBtn").onclick=async()=>{if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;}else{$("joinStatus").textContent="برای نصب، منوی مرورگر را باز کنید و «افزودن به صفحه اصلی» را بزنید.";}};if("serviceWorker" in navigator){navigator.serviceWorker.register("/sw.js",{scope:"/"}).catch(()=>{});}
+let installPrompt=null;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;});$("installBtn").onclick=async()=>{if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;}else{$("joinStatus").textContent="برای نصب، منوی مرورگر را باز کنید و «افزودن به صفحه اصلی» را بزنید.";}};if("serviceWorker" in navigator){navigator.serviceWorker.register("./sw.js",{scope:"./"}).catch(()=>{});}
 </script></body></html>
